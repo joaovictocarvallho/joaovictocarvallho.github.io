@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>João Victor Carvalho</title>
+<meta name="description" content="João Victor Carvalho de Souza – Analista de Dados e Engenharia de Dados (júnior/estágio). Python, SQL, ETL, Power BI e GCP aplicados a dados de faturamento e cobrança em energia solar.">
+<meta property="og:title" content="João Victor Carvalho de Souza – Analista de Dados | Engenharia de Dados">
+<meta property="og:description" content="Pipelines ETL, qualidade de dados e indicadores para Billing e Cobranças. Rio de Janeiro.">
+<meta property="og:type" content="profile">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"João Victor Carvalho de Souza","jobTitle":"Estagiário de Dados – Controle Interno, Billing e Cobranças","worksFor":{"@type":"Organization","name":"SolarGrid"},"address":{"@type":"PostalAddress","addressLocality":"Rio de Janeiro","addressRegion":"RJ","addressCountry":"BR"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Universidade Cruzeiro do Sul"},"knowsAbout":["Python","SQL","ETL","Pipelines de dados","Qualidade de dados","Power BI","DAX","Power Query","Google Cloud Platform","Google Sheets API","APIs REST","Git","Oracle Autonomous Database"],"sameAs":["https://www.linkedin.com/in/jo%C3%A3o-victor-carvalho-de-souza-750ab81b8","https://github.com/joaovictocarvallho"]}
+</script>
+<style>
+/* VOICE  personal website for recruiters: clear, factual, scannable in seconds
+   IDEA   a metro map: data sources are lines that merge into one trunk and stop at each step of the work
+   PICTURE the pipeline drawn as a transit diagram, four coloured source lines into a trunk with four stations
+   COLOUR white ground, black ink, line colours red, blue, amber, green; night #0e1116
+   TYPE   Figtree 800 for titles, Figtree 400/600 for text
+   LAYOUT name and offer across the top, diagram full width beneath, key figures as a ruled row; phone: stacked, diagram vertical */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef1f5);--mute:light-dark(#4a5260,#a9b1bd);--line:light-dark(#d9dde3,#2a303a);--soft:light-dark(#f4f6f9,#161b23);--red:#e6261f;--blue:light-dark(#0a5cff,#4d8bff);--amber:#ffb400;--green:light-dark(#00a05a,#21c07a);--stn:light-dark(#ffffff,#0e1116)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--blue);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px;z-index:9}
+.skip:focus{left:16px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:58px;flex-wrap:wrap}
+nav b{font-weight:800;margin-right:auto}
+nav .links{display:flex;gap:4px;overflow-x:auto}
+nav .links a{flex:none;color:var(--ink);text-decoration:none;padding:12px 10px;white-space:nowrap;font-weight:600;font-size:15px}
+nav .links a:hover{color:var(--blue)}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(36px,5.4vw,58px);font-weight:800;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;margin-bottom:10px;text-wrap:balance}
+h3{font-size:20px;font-weight:800}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:62ch;margin:14px 0 0}
+.role{font-size:clamp(18px,2vw,22px);font-weight:600;margin:10px 0 0}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end}
+.cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);color:var(--ink);background:transparent;font:600 15px/1 Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn:hover{border-color:var(--blue)}
+.fig{position:relative;min-height:330px;margin-top:28px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{font:600 14px Figtree,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.fig svg text.s{fill:var(--mute);font-weight:400}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));border-top:2px solid var(--ink);margin-top:8px}
+.nums div{padding:16px 16px 4px 0}
+.nums strong{display:block;font-size:clamp(28px,3.2vw,38px);font-weight:800;line-height:1;white-space:nowrap}
+.nums span{color:var(--mute);font-size:15px}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px;align-items:end;margin-bottom:28px}
+.sec-head p{margin:0;color:var(--mute)}
+.alt{background:var(--soft)}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.case{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.case .tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--mute)}
+.dot{width:14px;height:14px;border-radius:50%;border:3px solid currentColor;background:var(--stn);flex:none}
+.case dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px}
+.case dt{font-weight:800;font-size:14px;padding-top:2px}
+.case dd{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.chips span{font-size:13.5px;padding:4px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+.alt .chips span{background:var(--bg)}
+.note{font-size:14px;color:var(--mute);margin-top:18px}
+.tl{display:grid;gap:0;border-left:6px solid var(--ink);margin-left:8px}
+.job{position:relative;padding:0 0 32px 28px}
+.job:last-child{padding-bottom:0}
+.job::before{content:"";position:absolute;left:-15px;top:4px;width:24px;height:24px;border-radius:50%;background:var(--stn);border:5px solid var(--ink)}
+.job .when{color:var(--mute);font-weight:600;white-space:nowrap}
+.job ul{margin:10px 0 0;padding-left:20px;max-width:80ch}
+.job li{margin-bottom:6px}
+.jh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.sk{border-top:6px solid var(--c);padding-top:14px}
+.sk p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.cols ul{padding-left:20px;margin:10px 0 0}
+footer{background:var(--ink);color:var(--bg)}
+footer a{color:inherit}
+footer .grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+footer .btn{border-color:var(--bg);color:var(--bg)}
+footer .btn.pri{background:var(--bg);color:var(--ink)}
+footer .contact{display:grid;gap:10px}
+footer .contact div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.small{font-size:14px;opacity:.8}
+#msg{min-height:1.4em;font-size:14px}
+@media(max-width:860px){.top,.sec-head,footer .grid{grid-template-columns:minmax(0,1fr)}.cta{justify-content:flex-start}}
+@media(max-width:720px){.cases,.skills,.cols{grid-template-columns:minmax(0,1fr)}nav b{display:none}}
+@media(max-width:560px){.fig{min-height:470px}}
+@media print{nav,.cta,.skip,#copy,.fig{display:none}.alt{background:none}footer{background:none;color:#000}.case{break-inside:avoid}body{font-size:12pt}}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<nav aria-label="Seções">
+ <div class="wrap">
+  <b>João Victor Carvalho</b>
+  <div class="links">
+   <a href="#projetos">Projetos</a><a href="#experiencia">Experiência</a><a href="#competencias">Competências</a><a href="#formacao">Formação</a><a href="#contato">Contato</a>
+  </div>
+ </div>
+</nav>
+
+<main id="conteudo">
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>João Victor Carvalho de Souza</h1>
+    <p class="role">Analista de Dados | Engenharia de Dados · Júnior ou estágio</p>
+    <p class="lead">Transformo dados espalhados em sistemas, PDFs e planilhas em bases confiáveis, indicadores e automações usados pela liderança de Billing e Cobranças de uma empresa de energia solar.</p>
+   </div>
+   <div class="cta">
+    <a class="btn pri" href="#contato">Entrar em contato</a>
+    <a class="btn" href="https://www.linkedin.com/in/jo%C3%A3o-victor-carvalho-de-souza-750ab81b8">LinkedIn</a>
+    <a class="btn" href="https://github.com/joaovictocarvallho">GitHub</a>
+   </div>
+  </div>
+  <div class="fig" id="map" role="img" aria-label="Mapa do meu trabalho como uma linha de metrô: quatro fontes de dados (sistema de cobrança, faturas de distribuidoras, planilhas internas e APIs REST) se unem numa linha que passa por extração em Python, validação com 22 testes, base única rastreável e indicadores e dashboards."><svg id="mapsvg"></svg></div>
+  <div class="nums" aria-label="Números do trabalho">
+   <div><strong>~790</strong><span>faturas e extratos lidos pelo pipeline ETL</span></div>
+   <div><strong>15</strong><span>formatos de distribuidoras tratados</span></div>
+   <div><strong>22</strong><span>testes de consistência na conciliação</span></div>
+   <div><strong>Ao centavo</strong><span>indicadores conferidos com o relatório oficial</span></div>
+  </div>
+ </div>
+</header>
+
+<section class="band alt" id="projetos" aria-labelledby="h-proj">
+ <div class="wrap">
+  <div class="sec-head">
+   <h2 id="h-proj">Projetos em destaque</h2>
+   <p>Cada projeto mostra o problema, o que eu fiz e o resultado. Valores financeiros da empresa ficam de fora por confidencialidade; os números são de volume e precisão.</p>
+  </div>
+  <div class="cases" id="cases"></div>
+  <p class="note">Projetos feitos no estágio na SolarGrid (06/2026 – atual), com apoio de IA generativa (Claude) organizada por projeto e regras próprias de validação.</p>
+ </div>
+</section>
+
+<section class="band" id="experiencia" aria-labelledby="h-exp">
+ <div class="wrap">
+  <div class="sec-head">
+   <h2 id="h-exp">Experiência</h2>
+   <p>Do controle interno e de compras para engenharia e análise de dados aplicadas a faturamento e cobrança.</p>
+  </div>
+  <div class="tl">
+   <article class="job">
+    <div class="jh"><h3>Estagiário de Controle Interno – Billing e Cobranças (foco em dados)</h3><span class="when">06/2026 – atual</span></div>
+    <div>SolarGrid · Rio de Janeiro/RJ · energia solar por geração distribuída</div>
+    <ul>
+     <li>Reproduzi ao centavo o relatório oficial de inadimplência, com milhares de títulos, ao implementar as regras de negócio em Python e criar um dashboard de 10 abas com auditoria automática e atualização em um clique.</li>
+     <li>Consolidei dados de cerca de 790 faturas em 15 formatos de distribuidoras numa base única, com cada valor rastreável até a origem, por meio de um pipeline ETL em Python documentado para a equipe.</li>
+     <li>Classifiquei os títulos de saldo final de clientes encerrados e resolvi 100% dos casos pendentes, conciliando milhares de cobranças com 12 versões de saldo e 22 testes de consistência.</li>
+     <li>Automatizei a carteira diária dos analistas de cobrança com Python e Google Sheets API, preservando o histórico da equipe, e propus 68 códigos de tabulação para padronizar os contatos.</li>
+     <li>Respondi 79% das perguntas de análise de stakeholders estratégicos cruzando 8 bases, com 99,2% de correspondência entre elas e decisões de tratamento documentadas.</li>
+     <li>Apoiei a diretoria na revisão da régua de cobrança com um diagnóstico de aging e concentração de uma carteira de milhões de reais.</li>
+     <li>Realizei automações com IA generativa (Claude) organizadas por projeto e criei documentos de governança (changelogs, guias de uso, dicionários de dados e registros de decisões) para registrar o que foi feito.</li>
+     <li>Integrei APIs REST (ThingsBoard) em Python e empacotei automações com PyInstaller para uso local pelas áreas de negócio.</li>
+    </ul>
+   </article>
+   <article class="job">
+    <div class="jh"><h3>Auxiliar Administrativo (Compras) – Jovem Aprendiz</h3><span class="when">10/2022 – 05/2023</span></div>
+    <div>Emefarma Rio · Rio de Janeiro/RJ</div>
+    <ul>
+     <li>Estruturei relatórios mensais de compras e tabelas dinâmicas de vendas por produto e unidade, padronizando e validando os dados de entrada para o fechamento contábil.</li>
+    </ul>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="competencias" aria-labelledby="h-sk">
+ <div class="wrap">
+  <div class="sec-head">
+   <h2 id="h-sk">Competências</h2>
+   <p>Cada grupo indica onde a competência foi usada na prática.</p>
+  </div>
+  <div class="skills" id="skills"></div>
+ </div>
+</section>
+
+<section class="band" id="formacao" aria-labelledby="h-edu">
+ <div class="wrap">
+  <h2 id="h-edu">Formação e projetos pessoais</h2>
+  <div class="cols">
+   <div>
+    <h3>Formação</h3>
+    <ul>
+     <li><b>Tecnólogo em Ciência de Dados</b>, Universidade Cruzeiro do Sul · conclusão prevista em 07/2027</li>
+     <li>Carreira Engenheiro de Dados, Alura · 275 h · previsão 04/2027</li>
+     <li>Carreira Engenharia de IA, Alura · 226 h · previsão 06/2027</li>
+     <li>Power BI e Excel, Alura · 80 h</li>
+     <li>Excel do Zero ao Avançado, Ninja Excel · 40 h</li>
+     <li>Idiomas: português nativo; inglês intermediário (leitura de documentação técnica)</li>
+    </ul>
+   </div>
+   <div>
+    <h3>Projetos pessoais</h3>
+    <ul>
+     <li><b><a href="https://github.com/joaovictocarvallho/sus-view-360">SUS View 360</a></b>: pipeline ETL em Python que baixa, valida e consolida os microdados de leitos do SUS (CNES/OpenDataSUS) e carrega no Oracle Autonomous Database, com painel HTML de monitoramento.</li>
+     <li><b><a href="https://github.com/joaovictocarvallho/analise-leitos-hospital">Gestão Analítica de Leitos Hospitalares</a></b>: Python (pandas, Seaborn), Power Query e Power BI/DAX para taxa de ocupação e distribuição de leitos.</li>
+     <li><b><a href="https://github.com/joaovictocarvallho/powerbi-precos-combustiveis">Preços de Combustíveis no Brasil</a></b>: Power BI com 8 indicadores, modelagem relacional, DAX (CALCULATE, FILTER, ALL) e ETL no Power Query.</li>
+     <li>Todos os repositórios: <a href="https://github.com/joaovictocarvallho">github.com/joaovictocarvallho</a></li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="band" id="contato">
+ <div class="wrap grid">
+  <div>
+   <h2>Vamos conversar</h2>
+   <p>Busco vaga de Analista de Dados Júnior, Engenheiro de Dados Júnior ou estágio em dados, no Rio de Janeiro (híbrido) ou remoto. Tenho interesse especial em energia, crédito e cobrança, saúde e tecnologia.</p>
+  </div>
+  <div class="contact">
+   <div><span>E-mail: <b>joaovictorcarvallho100@gmail.com</b></span></div>
+   <div><button class="btn pri" id="copy" type="button">Copiar e-mail</button><a class="btn" href="mailto:joaovictorcarvallho100@gmail.com">Enviar e-mail</a></div>
+   <div id="msg" role="status" aria-live="polite"></div>
+   <div><a href="https://www.linkedin.com/in/jo%C3%A3o-victor-carvalho-de-souza-750ab81b8">LinkedIn</a> · <a href="https://github.com/joaovictocarvallho">GitHub</a> · Rio de Janeiro/RJ</div>
+   <div class="small">Atualizado em dezembro de 2026.</div>
+  </div>
+ </div>
+</footer>
+
+<script>
+{
+const C={red:'var(--red)',blue:'var(--blue)',amber:'var(--amber)',green:'var(--green)'};
+const cases=[
+ {c:'red',tag:'Indicadores de inadimplência',t:'Dashboard que confere ao centavo com o relatório oficial',p:'A liderança financeira precisava de indicadores de inadimplência iguais aos do relatório oficial, com cada número rastreável até o título.',f:'Implementei as regras de negócio (títulos, acordos, cancelamentos e fotos da carteira em datas passadas) em Python e construí um dashboard HTML de 10 abas, com auditoria automática e atualização em um clique.',r:'Os números conferem ao centavo com o relatório oficial, sobre milhares de títulos.',k:['Python','pandas','JavaScript','Chart.js','KPIs']},
+ {c:'blue',tag:'ETL de faturas',t:'Pipeline que lê 15 formatos de distribuidoras',p:'Dados de geração, compensação e saldo de créditos estavam espalhados em centenas de PDFs e planilhas, cada distribuidora com um layout.',f:'Escrevi um pipeline em Python com regras de extração por layout, período lido do conteúdo do documento e status de confirmação para cada valor.',r:'Cerca de 790 faturas e extratos numa base única, com cada valor rastreável até arquivo, página e posição.',k:['Python','pdfplumber','openpyxl','ETL','Linhagem de dados']},
+ {c:'amber',tag:'Conciliação de saldo final',t:'Milhares de cobranças contra 12 versões de saldo',p:'Era preciso saber quais cobranças do sistema correspondiam ao saldo final de clientes encerrados.',f:'Cruzei as cobranças com as versões de saldo e relatórios de casos, criei 22 testes de consistência e documentei cada regra e mudança entre versões.',r:'100% dos casos pendentes resolvidos, com fechamentos de controle sem diferença.',k:['Python','Conciliação','Qualidade de dados','Documentação']},
+ {c:'green',tag:'Automação da cobrança',t:'Carteira diária dos analistas atualizada pela API',p:'Os analistas recebiam a carteira do dia manualmente e corriam o risco de perder o que já tinham registrado.',f:'Criei um script em Python que lê a extração do sistema, faz backup e atualiza a planilha Google via API, preservando códigos e observações. Propus 68 códigos de tabulação para padronizar os contatos.',r:'Carteira diária automatizada, com histórico preservado e contatos padronizados para medir conversão.',k:['Python','Google Sheets API','OAuth','Automação']}
+];
+document.getElementById('cases').innerHTML=cases.map(x=>`<article class="case"><span class="tag" style="color:${C[x.c]}"><span class="dot"></span><span style="color:var(--mute)">${x.tag}</span></span><h3>${x.t}</h3><dl><dt>Problema</dt><dd>${x.p}</dd><dt>O que fiz</dt><dd>${x.f}</dd><dt>Resultado</dt><dd>${x.r}</dd></dl><div class="chips">${x.k.map(k=>`<span>${k}</span>`).join('')}</div></article>`).join('');
+
+const skills=[
+ {c:'red',t:'Linguagens',s:'Python (pandas, NumPy, openpyxl, pdfplumber, requests, gspread), SQL (joins, CTEs, funções de janela)',u:'Usado em todos os projetos do estágio.'},
+ {c:'blue',t:'Engenharia de dados',s:'ETL e pipelines em Python, integração via APIs REST e Google Sheets API, contas de serviço GCP, qualidade e monitoramento de dados, documentação técnica',u:'ETL de faturas, automação da cobrança e consolidação de planilhas de rateio.'},
+ {c:'amber',t:'BI e análise',s:'Power BI (DAX, modelagem), Power Query, Excel avançado (tabelas dinâmicas), dashboards e KPIs, aging e concentração de carteira',u:'Dashboard de inadimplência, diagnóstico para a diretoria e projetos pessoais.'},
+ {c:'green',t:'Ferramentas e governança',s:'Git/GitHub, Google Apps Script, MySQL, SQLite, BigQuery (em estudo), IA generativa (Claude), changelogs e dicionários de dados',u:'Controle de versões dos entregáveis e registro do que foi feito por projeto.'}
+];
+document.getElementById('skills').innerHTML=skills.map(x=>`<div class="sk" style="--c:${C[x.c]}"><h3>${x.t}</h3><p style="color:var(--ink)">${x.s}</p><p>${x.u}</p></div>`).join('');
+
+const src=[['Sistema de cobrança','red'],['Faturas de distribuidoras','blue'],['Planilhas internas','amber'],['APIs REST','green']];
+const stn=[['Extração','em Python'],['Validação','22 testes'],['Base única','rastreável'],['Indicadores','e dashboards']];
+const s=document.getElementById('mapsvg');
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const lw=7,gap=9;let out='';
+ const station=(x,y,horiz)=>{const len=gap*3+lw+10;return horiz?`<rect x="${x-9}" y="${y-9}" width="18" height="${len}" rx="9" fill="var(--stn)" stroke="var(--ink)" stroke-width="3.5"/>`:`<rect x="${x-9}" y="${y-9}" width="${len}" height="18" rx="9" fill="var(--stn)" stroke="var(--ink)" stroke-width="3.5"/>`;};
+ if(W>=560){
+  const pad=6,rowH=Math.min(46,(H-150)/4),y0=26;
+  const srcW=Math.min(Math.max(W*0.34,210),320);
+  const yt=y0+rowH*3+56;
+  let paths=[];
+  src.forEach(([n,c],i)=>{
+   const y=y0+i*rowH+14,xb=pad+srcW-(i*gap*1.6),lane=yt+i*gap,r=12;
+   paths.push({c,d:`M${pad+8},${y} H${xb-r} Q${xb},${y} ${xb},${y+r} V${lane-r} Q${xb},${lane} ${xb+r},${lane} H${W-pad-6}`});
+   out+=`<text x="${pad+8}" y="${y-10}">${n}</text>`;
+  });
+  out=paths.map(p=>`<path d="${p.d}" fill="none" stroke="${C[p.c]}" stroke-width="${lw}" stroke-linecap="round"/>`).join('')+out;
+  src.forEach((_,i)=>{const y=y0+i*rowH+14;out+=`<circle cx="${pad+8}" cy="${y}" r="7" fill="var(--stn)" stroke="var(--ink)" stroke-width="3"/>`;});
+  const x0=pad+srcW+40,x1=W-pad-40,step=(x1-x0)/(stn.length-1);
+  stn.forEach(([a,b],i)=>{const x=x0+i*step;out+=station(x,yt,true);
+   const ly=yt+gap*3+lw+30;out+=`<text x="${x}" y="${ly}" text-anchor="middle">${a}</text><text class="s" x="${x}" y="${ly+19}" text-anchor="middle">${b}</text>`;});
+
+ }else{
+  const tx=26,rowH=38,y0=24;let paths=[];
+  src.forEach(([n,c],i)=>{
+   const y=y0+i*rowH+14,xb=tx+i*gap,r=10,xr=W-12;
+   paths.push({c,d:`M${xr},${y} H${xb+r} Q${xb},${y} ${xb},${y+r} V${H-10}`});
+   out+=`<text x="${tx+gap*3+lw+18}" y="${y-9}">${n}</text>`;
+  });
+  out=paths.map(p=>`<path d="${p.d}" fill="none" stroke="${C[p.c]}" stroke-width="${lw}" stroke-linecap="round"/>`).join('')+out;
+  src.forEach((_,i)=>{const y=y0+i*rowH+14;out+=`<circle cx="${W-12}" cy="${y}" r="7" fill="var(--stn)" stroke="var(--ink)" stroke-width="3"/>`;});
+  const ys=y0+rowH*4+40,ye=H-40,step=(ye-ys)/(stn.length-1);
+  stn.forEach(([a,b],i)=>{const y=ys+i*step;out+=station(tx,y,false);
+   const lx=tx+gap*3+lw+24;out+=`<text x="${lx}" y="${y-1}">${a}</text><text class="s" x="${lx}" y="${y+18}">${b}</text>`;});
+ }
+ s.innerHTML=out;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);draw();
+
+const btn=document.getElementById('copy'),msg=document.getElementById('msg');
+btn.addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText('joaovictorcarvallho100@gmail.com');msg.textContent='E-mail copiado.';}
+ catch(e){msg.textContent='Não foi possível copiar. Selecione o endereço acima.';}
+});
+}
+</script>
+</body>
+</html>
